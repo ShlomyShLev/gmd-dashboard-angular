@@ -1,0 +1,4 @@
+/* Global styles. The dashboard look comes from the demo.css subset (a public-safe
+   slice of the production stylesheet), plus a small base layer for fonts + reset. */
+@import './assets/css/demo.css';
+@import './assets/styles/base.css';

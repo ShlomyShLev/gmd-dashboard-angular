@@ -1,0 +1,39 @@
+/* Minimal base. The dashboard look comes from the real main-dashboard.css
+   (copied verbatim into src/assets/css); this only sets the page canvas and a
+   box-sizing reset, using that stylesheet's own tokens. */
+
+/* Font tokens point at the CDN families (Inter substitutes for the proprietary
+   Google Sans; Roboto Mono + Material Symbols are the real CDN fonts). Overrides
+   the production main-dashboard.css tokens without editing that verbatim file. */
+:root {
+  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: var(--font-body, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--md-primary, #7cc7ff);
+  outline-offset: 2px;
+}

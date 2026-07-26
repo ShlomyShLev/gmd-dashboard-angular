@@ -1,0 +1,64 @@
+<div class="shell">
+  <gmd-app-header [live]="live()" />
+  <gmd-status-strip />
+
+  <main class="dash">
+    <section class="section-row row-5" aria-label="Markets">
+      @for (cat of categories(); track cat.id) {
+        <gmd-market-card [category]="cat" />
+      }
+    </section>
+
+    <section class="section-row bottom-row" aria-label="Sentiment and links">
+      <gmd-gauge-card
+        cssClass="cat-vix"
+        arcId="vix-arc"
+        title="VIX · Volatility Index"
+        [value]="vixValue()"
+        [centerLabel]="vixCenter()"
+        [sub]="vixSub()"
+        [subClass]="vixSubClass()"
+        [arcColor]="vixColor()"
+        [fraction]="vixFraction()"
+      />
+      <gmd-gauge-card
+        cssClass="cat-vixf1"
+        arcId="vixf1-arc"
+        title="VIX 50MA Volatility"
+        value="17.38"
+        centerLabel="17.4"
+        sub="Spot -0.7 below avg"
+        arcColor="#29B6F6"
+        [fraction]="vix50Fraction"
+      />
+      <gmd-gauge-card
+        cssClass="cat-fg"
+        arcId="fg-arc"
+        title="Fear & Greed Index"
+        [value]="fgScore()"
+        [centerLabel]="fgScore()"
+        [sub]="fgLabel()"
+        [subClass]="fgSubClass()"
+        [arcColor]="fgColor()"
+        [fraction]="fgFraction()"
+      />
+      <gmd-gauge-card
+        cssClass="cat-pc"
+        arcId="pc-arc"
+        title="Put / Call Ratio"
+        value="0.81"
+        centerLabel="0.81"
+        sub="Balanced"
+        arcColor="#CE93D8"
+        [fraction]="putCallFraction"
+      />
+      <gmd-market-mood />
+      <gmd-affiliate-panel />
+    </section>
+  </main>
+
+  <gmd-movers-footer />
+</div>
+
+<gmd-nav-drawer />
+<gmd-demo-popup />

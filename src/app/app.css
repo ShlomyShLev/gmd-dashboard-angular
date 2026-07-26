@@ -1,0 +1,15 @@
+/* :host is the <gmd-root> element; it must fill the shell grid so the 100dvh
+   layout in demo.css (.shell) works. */
+:host {
+  display: block;
+}
+
+/* main = the .shell grid's 1fr row (plain block flow, like production). The two
+   .section-rows stack naturally; the shell clips slack on desktop. */
+.dash {
+  width: 100%;
+  padding: var(--sp-sm) var(--sp-lg) var(--sp-md);
+}
+.dash .section-row + .section-row {
+  margin-top: var(--sp-md);
+}
